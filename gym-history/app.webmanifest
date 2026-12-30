@@ -1,0 +1,1 @@
+{"name": "지난세트", "short_name": "지난세트", "description": "루틴이 달라져도 마지막으로 완료한 무게와 횟수를 이어 쓰는 나만의 헬스 운동일지", "lang": "ko", "start_url": "./", "display": "standalone", "theme_color": "#103e38", "background_color": "#103e38", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
