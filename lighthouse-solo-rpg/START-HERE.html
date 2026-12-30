@@ -1,0 +1,144 @@
+<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><script>(() => {
+  try { void top.location.href; return; } catch {}
+  let last = null, yes = new Set(), box = null;
+  addEventListener("click", e => { if (e.isTrusted && !(box && box.contains(e.target))) { last = e.target; yes = new Set(); } }, true);
+  const show = (text, act) => {
+    if (box) box.remove();
+    box = document.createElement("dialog");
+    box.style.cssText = "max-width:300px;padding:20px;border:0;border-radius:14px;font:16px/1.5 sans-serif;color:#222;background:#fff;white-space:pre-wrap";
+    const line = document.createElement("div"), row = document.createElement("div");
+    line.textContent = text;
+    row.style.cssText = "display:flex;gap:8px;justify-content:flex-end;margin-top:16px";
+    const add = (name, run) => {
+      const b = document.createElement("button");
+      b.textContent = name;
+      b.style.cssText = "min-height:44px;padding:0 18px;border:1px solid #bbb;border-radius:10px;font:inherit;color:#222;background:#f4f4f2";
+      b.onclick = e => { e.stopPropagation(); box.remove(); box = null; if (run) run(); };
+      row.append(b);
+    };
+    if (act) add("취소");
+    add("확인", act);
+    box.append(line, row);
+    document.body.append(box);
+    box.showModal();
+  };
+  window.alert = text => show(String(text));
+  window.confirm = text => {
+    text = String(text);
+    if (yes.has(text)) return true;
+    const target = last;
+    show(text, () => {
+      if (!target || !target.isConnected) return;
+      yes.add(text);
+      target.dispatchEvent(new MouseEvent("click", {bubbles: true, cancelable: true, view: window}));
+    });
+    return false;
+  };
+})();</script><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:16px;font:17px/1.7 sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;color:#222;background:#fff}</style><body>마지막 당직
+허시 록에서 혼자 하는 게임
+
+파일을 열기 전에 압축을 푼다.
+
+디지털 당직
+JavaScript가 활성화된 최신 브라우저에서 Play.html을 연다.
+인터넷 연결은 필요 없다. 약속을 고르고 주사위를 굴린다.
+풀이 예시와 전체 규칙은 Guide.html에서 읽는다.
+
+각 행동에는 즉시 나타나는 결과가 표시된다. 돌아올 것은
+다음 해 질 녘에 적용된다. 목숨을 잃는 선택을 하면 확인을 요청한다. 당직 장부에는
+무슨 일이 있었고 각 결정으로 몇 사람이 무사히 피신했는지 기록된다.
+
+두 번째 신호
+두 번째 신호는 앞선 선택으로 얻는
+하룻밤짜리 구조 제안이다. 일반 사건과 교신 장면을 함께 읽는다.
+행동 하나를 고른다. C는 A나 B를 대신하며 비용이 따로 적혀 있다.
+C로는 새 교신이나 돌아올 것을 얻지 못한다. 기존의 돌아올 것은 이미 당신 몫이다.
+쓰지 않은 제안은 사라진다. 행동 버튼에서 교신 제목을 찾는다.
+
+선착장 명부
+선착장 명부에는 도착자마다 짤막한 가상의 설명이 붙는다.
+A와 B는 안내서에서 해당하는 밤과 항목을 찾는다. C는
+교신 카드에 있는 도착자들을 쓴다. 뒤늦게 이루어진 구조는
+다음 해 질 녘에 따로 인정된다. 사망 후에는 돌아올 것을 계산에 넣지 않는다.
+실제로 구조 수치를 올린 사람만 기록한다.
+
+오프라인 장부는 당신의 선택을 바탕으로 이 설명들을 뽑아낸다.
+자신의 생각은 종이에 적어도 된다. 플레이하는 데 이름이나 계정,
+개인 정보는 필요 없다.
+
+저장은 JSON 파일을 만든다. 불러오기는 본인의 기기에서 그 파일을 연다.
+닫거나 새로고침하기 전에 저장한다. 장부 내보내기는 이야기를 읽을 수 있는
+텍스트 사본으로 만든다. 텍스트 장부로는 게임을 불러올 수 없다.
+
+결말에서 같은 뱃길을 고르면 주사위 결과 여섯 개가 모두 그대로 반복되어
+다른 선택을 시도해 볼 수 있다. 다시 시작은 새로운 순서를 만든다. 이전 당직을 보관하려면
+다시 시작하기 전에 저장하거나 내보낸다.
+
+저장 파일 호환성
+버전 3 저장 파일에는 조건부 행동이 기록된다. 파일을 읽는 프로그램은
+버전 1과 2 형식도 받아들인다. 버전 1에서 이어 할 때는 약속을 고른다.
+항목 11B, 25A, 26, 56의 결과가 수정되었다. 예전 결정은
+이번 판을 기준으로 다시 계산된다. 그 뒤에 내린 결정의 비용을 더 이상
+치를 수 없으면 그 파일로는 이어 할 수 없다. 예전 당직을 원래 규칙대로 마치려면 원래 게임과
+저장 파일을 함께 보관한다.
+
+종이 당직
+Print.html을 열고 브라우저에서 세로 방향으로 인쇄한다.
+브라우저의 머리글과 바닥글을 끈다. 인쇄 미리 보기에서
+용지 크기를 확인한다. Ledger.html과 Reference.html은 따로 다시 인쇄할 수 있는 파일이다.
+연필 한 자루와 육면체 주사위 하나를 준비한다.
+
+주사위를 굴리기 전에 약속을 기록한다. 장부에서 교신 코드에
+밑줄을 긋고 다음 밤에 두 번째 신호 부분을 사용한다.
+처음으로 조건이 맞는 결말을 읽은 다음 여백의 약속으로 넘어가
+나만의 맺음글을 읽는다. 뱃길을 다시 가려면 주사위를 여섯 번 굴린
+결과를 기록해 두고 순서대로 다시 쓴다. 첫 당직이 일찍 끝났다면
+남은 밤에는 평소대로 주사위를 굴린다.
+
+풀이 예시
+처음 두 밤에서는 계산법을 소개한다. 장부 하나에 담긴 일곱
+밤에서는 교신과 결말을 포함해 뱃길 전체를 따라간다.
+덧문밖에 남지 않았을 때에서는 별도의 당직을 따라가며
+마지막 남은 체력 한 점을 어떻게 다룰지 보여 준다. 두 예시는 모두
+안내서와 인쇄판에 있다. 예시에 나오는 결정에서 이야기의 세부 내용이 드러난다.
+
+선택해서 읽을 수 있는 등대지기의 메모 부분에서는 산등성이와
+잔교, 그리고 첫 빨간 목도리 신호에 응답하는 두 가지 방법의 비용을 비교한다.
+여기서 몇 가지 결과가 드러난다. 앞일을 모르고 뱃길을 가고 싶다면
+첫 당직을 마친 뒤에 읽는다.
+
+이 모험에는 가상의 난파 사고와 위험이 등장하며 목숨을 잃을 수도 있다.
+이 작품은 허구다. 실제 상황에 쓸 수 있는 구조 조언은 제공하지 않는다.
+
+개인 플레이와 개인용 인쇄는 허용된다. 게임 파일을 재배포하거나
+사본을 판매하지 말아 주세요.
+
+약속 표시
+주사위를 굴리기 전에 하나를 고르고 첫 항목 옆에 제목을 적는다.
+불빛은 70A를 선택하고 살아남아 기름을 적어도 1 남겨야 한다.
+세기는 실제로 C를 선택하고 구조가 적어도 12여야 하며, 사망해도 인정된다.
+계단은 70B를 선택하고 체력을 적어도 2 남겨야 한다.
+돌아올 것은 C가 아니다. 거절한 교신에는 표시를 받지 못한다.
+당직을 불러오면 저장된 결정에 따라 표시가 채워진다.
+예전 당직도 이 수정된 약속 규칙에 따라 판정한다.
+
+첫 결말을 본 뒤 안내서에서 선착장으로 내려가는 두 가지 길을 읽는다.
+처음 여섯 번의 결정이 완전히 같아도 마지막 밤에 서로 다른
+약속을 지킬 수 있는 과정을 보여 준다. 비교 풀이에는 앞일이 드러난다.
+
+기지 임무
+Bring 12 people ashore. Survive the seventh night and leave at least 1 Oil and 1 Gear for the relief keeper.
+주사위를 굴리기 전에 기지를 준비해 두고 떠나기를 읽는다. 상륙, 등대지기, 비축품을 따로 표시한다. 결말을 본 뒤 세 가지를 모두 확인한다. Play.html은 최종 수치로 기지 보고서를 산출한다. 플레이 영역 아래에서 확인한다. 번호가 붙은 결말과 개인 약속에는 각각 별도의 판정 기준이 있다. 첫 당직을 마친 뒤 동틀 무렵의 기록 세 가지를 읽는다.
+
+두 밤 다시 해 보기
+첫 당직을 마친 뒤 안내서에서 빨간 목도리에 보내는 두 가지 응답을 찾는다.
+두 예시에서는 주사위 결과 1과 2를 쓴다. 11A나 11B를 따라간 다음 C로 응답한다.
+표에서는 즉시 바뀐 수치와 다음 해 질 녘의 수치를 구분하고,
+앞서 내린 어떤 결정으로 교신을 얻었는지 보여 준다. 세 번째 길을 가려면
+제안을 거절하고 장부 하나에 담긴 일곱 밤의 22B를 따라간다.
+
+무전 일지
+뒤늦게 도착하는 사람에 관한 풀이 예시를 보려면 안내서나 인쇄판에서 한 주파수에
+목소리 둘을 연다. 규칙에 맞는 항목 네 개를 거쳐
+52B까지 따라가며 다섯째 밤의 구조와 여섯째 밤의 돌아올 것을 구분한다.
+선착장 명부의 두 줄은 서로 다른 가상의 사람을 가리킨다.

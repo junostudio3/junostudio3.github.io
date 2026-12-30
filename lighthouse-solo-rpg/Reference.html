@@ -1,0 +1,53 @@
+<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><script>(() => {
+  try { void top.location.href; return; } catch {}
+  let last = null, yes = new Set(), box = null;
+  addEventListener("click", e => { if (e.isTrusted && !(box && box.contains(e.target))) { last = e.target; yes = new Set(); } }, true);
+  const show = (text, act) => {
+    if (box) box.remove();
+    box = document.createElement("dialog");
+    box.style.cssText = "max-width:300px;padding:20px;border:0;border-radius:14px;font:16px/1.5 sans-serif;color:#222;background:#fff;white-space:pre-wrap";
+    const line = document.createElement("div"), row = document.createElement("div");
+    line.textContent = text;
+    row.style.cssText = "display:flex;gap:8px;justify-content:flex-end;margin-top:16px";
+    const add = (name, run) => {
+      const b = document.createElement("button");
+      b.textContent = name;
+      b.style.cssText = "min-height:44px;padding:0 18px;border:1px solid #bbb;border-radius:10px;font:inherit;color:#222;background:#f4f4f2";
+      b.onclick = e => { e.stopPropagation(); box.remove(); box = null; if (run) run(); };
+      row.append(b);
+    };
+    if (act) add("취소");
+    add("확인", act);
+    box.append(line, row);
+    document.body.append(box);
+    box.showModal();
+  };
+  window.alert = text => show(String(text));
+  window.confirm = text => {
+    text = String(text);
+    if (yes.has(text)) return true;
+    const target = last;
+    show(text, () => {
+      if (!target || !target.isConnected) return;
+      yes.add(text);
+      target.dispatchEvent(new MouseEvent("click", {bubbles: true, cancelable: true, view: window}));
+    });
+    return false;
+  };
+})();</script><script>for(const n of["localStorage","sessionStorage"])try{window[n]}catch{const m=new Map;Object.defineProperty(window,n,{value:{getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>{m.set(k,String(v))},removeItem:k=>{m.delete(k)},clear:()=>m.clear()}})}</script><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>한 장짜리 참고표</title><style>*{box-sizing:border-box}body{margin:0;background:#0d2331;color:#eee8d9;font:18px/1.55 Georgia,serif}main{max-width:800px;margin:auto;padding:32px 24px 80px}header{border-bottom:3px double #c8ad77;margin-bottom:25px}h1{font-size:clamp(37px,7vw,66px);line-height:1.05;margin:14px 0;color:#f8d392}h2,h3,summary,small{color:#f5cf89}h2{line-height:1.2;margin-top:1.5em}small,button,.file,strong,summary,nav,th{font:600 14px/1.5 system-ui,sans-serif;letter-spacing:.04em}strong{display:block;font-size:20px}article,.entry{padding:18px 0;border-bottom:1px solid #728b91}article h2,.entry h3{margin:8px 0}p{margin:.7em 0}blockquote{border-left:3px solid #e5ae5d;padding-left:16px;margin:14px 0}em{color:#c9dce2}#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#stats div{padding:9px;background:#173a49}button,.file{display:block;border:1px solid #d7b97a;background:#173a49;color:#fff4d8;padding:14px;margin:12px 0;width:100%;text-align:left;border-radius:4px;cursor:pointer;white-space:pre-line}button:enabled:hover,.file:hover{background:#275465}button:disabled{opacity:.56;cursor:default}button:focus-visible,summary:focus-visible,.file:focus-within{outline:3px solid #fff}footer{display:flex;gap:10px}.file input{width:1px;position:absolute;opacity:0}summary{cursor:pointer}details{padding:12px 0;border-bottom:1px solid #647b82}a{color:inherit}nav{display:flex;flex-wrap:wrap;gap:12px}table{border-collapse:collapse;width:100%;font:14px/1.4 system-ui}td,th{border:1px solid;padding:6px;text-align:left}td{height:42px}.rule{border-bottom:1px solid;margin:22px 0}.entry b{font-family:system-ui,sans-serif;font-size:.9em}.entry p{margin:.35em 0}.entry .return{padding-left:12px;border-left:3px solid}.page{margin-top:2em}@media(max-width:480px){main{padding:20px 14px}#stats{grid-template-columns:repeat(2,1fr)}footer{flex-wrap:wrap;gap:0}footer button,.file{margin:5px 0}}body{background:white;color:#111;font:11pt/1.35 Georgia,serif}main{max-width:178mm;margin:auto;padding:0}h1,h2,h3,small,em,summary{color:#111}h1{font-size:30pt}h2{font-size:18pt;margin:5mm 0 3mm}h3{font-size:13pt}nav{display:none}.page{break-before:page;margin:0}.entry{break-inside:avoid;padding:3mm 0;border-color:#333}.entry p{margin:1.5mm 0}.rule{margin:7mm 0}table{font-size:10pt}td{height:13mm}header{border-color:#333}p{orphans:3;widows:3}h2,h3{break-after:avoid}@page{margin:15mm}@media print{body{background:white;color:#111;font:11pt/1.35 Georgia,serif}main{max-width:178mm;margin:auto;padding:0}h1,h2,h3,small,em,summary{color:#111}h1{font-size:30pt}h2{font-size:18pt;margin:5mm 0 3mm}h3{font-size:13pt}nav{display:none}.page{break-before:page;margin:0}.entry{break-inside:avoid;padding:3mm 0;border-color:#333}.entry p{margin:1.5mm 0}.rule{margin:7mm 0}table{font-size:10pt}td{height:13mm}header{border-color:#333}p{orphans:3;widows:3}h2,h3{break-after:avoid}}</style><style>
+.vow{break-inside:avoid;border-top:1px solid;padding:8px 0}.vow p{margin:.35em 0}
+#actions button{line-height:1.6}#actions button:disabled{opacity:.78}
+#actions .danger{border:2px solid #efb999;background:#492d2c}
+#actions .promise{border-left:5px solid #f5cf89}
+#stats strong{font-variant-numeric:tabular-nums}
+#history section{border-left:2px solid #b59a68;padding:0 12px;margin:20px 0}
+#history p{margin:.3em 0}#scene:focus{outline:none}
+#goal{font:15px/1.5 system-ui,sans-serif;color:#f5cf89}
+#tradeoffs h3{margin-bottom:.3em}#tradeoffs p{margin:.5em 0}
+@media print{.vow{padding:1mm 0}.vow h3{margin:2mm 0}.vow p{font-size:10pt;line-height:1.25;margin:1mm 0}
+#ledger .rule{margin:4mm 0;line-height:1.1}#ledger td{height:11mm}#ledger h3{margin:3mm 0}
+#ledger p{margin:2mm 0}#ledger table{table-layout:auto}#ledger th{font-size:8pt;letter-spacing:0;padding:3px}
+#ledger td:last-child{width:30mm}#ledger td:nth-child(3){width:18mm}
+#reference h3{margin:4mm 0 1mm}#reference p{margin:1mm 0}
+#promises h2{margin-top:2mm}#tradeoffs p{font-size:10.5pt;line-height:1.3}}
+</style><body><main><section  id="reference"><small>떼어 내는 용지 / 당직 기지 07</small><h2>한 장짜리 참고표</h2><table><tr><th>수치</th><th>시작</th><th>최댓값</th><th>0일 때</th></tr><tr><td>기름</td><td>7</td><td>9</td><td>기름을 쓸 수 없음</td></tr><tr><td>장비</td><td>4</td><td>6</td><td>장비를 쓸 수 없음</td></tr><tr><td>체력</td><td>5</td><td>6</td><td>즉시 결말 1</td></tr><tr><td>구조</td><td>0</td><td>24</td><td>계속 찾는다</td></tr></table><h3>해 질 녘에</h3><p>이전에 돌아오기로 한 것을 한 번 받는다. 줄을 그어 지운다. 1–6일째 밤에는 6면체 주사위를 굴린다. 몇째 밤인지에 10을 곱하고 주사위 눈을 더하면 항목 번호가 나온다. 7일째 밤에는 70을 쓴다. 새 항목을 읽고 나서 ‘두 번째 신호’에서 이전 코드를 확인한다.</p><h3>등불 앞에서</h3><p>비용을 감당할 수 있다면 A, B 또는 해당하는 접촉 C를 선택한다. 정확히 0이 되어도 된다. 피신은 언제나 선택할 수 있다. 기름 +1 / 체력 −1. 모든 변화를 적용하고 최댓값을 넘는 양은 버린 뒤 합계를 기록한다.</p><h3>책상에서</h3><p>돌아올 것에 적힌 글자가 자신이 고른 글자와 같을 때만 동그라미를 친다. C와 피신에는 돌아올 것이 없다. 접촉은 하룻밤 동안 유효하다. 체력이 0이 되면 즉시 멈춘다. 그렇지 않으면 다음 해 질 녘에 돌아올 것을 받는다. 7일째 밤은 행동을 마치면 끝난다.</p><h3>결말 우선순위</h3><p>1 • 체력 0.   2 • 구조 8 이상, 기름 1 이상, 장비 2 이상, 체력 2 이상.   3 • 구조 8 이상.   4 • 장비 0.   5 • 기름 0.   6 • 그 밖에 살아서 당직을 마친 모든 경우.</p><p>처음으로 조건이 맞는 결말을 읽는다. 그런 다음 안내서에서 약속을 지켰는지 판정한다. 불빛 · 70A, 생존, 기름 1+. 세기 · C 사용, 구조 12+, 사망해도 인정. 계단 · 70B, 체력 2+.<br><b>Station duty · 12+ Safe, alive after night 7, 1+ Oil and 1+ Gear left.</b> 결말 및 약속과 따로 점수를 매긴다. 이미 피신한 사람들은 계속 무사하다.</p></section></main></body></html>
